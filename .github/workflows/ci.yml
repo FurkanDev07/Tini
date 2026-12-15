@@ -1,0 +1,69 @@
+name: Derleme ve doğrulama
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Windows x64 + Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sürüm alanları ve etiket
+        run: |
+          version=$(python3 tools/version.py)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
+      - name: MinGW-w64 ve Android SDK
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Android yönlendirme, ses ve zamanlama sınamaları
+        run: bash android/test.sh 2
+      - name: Windows göndericisini derle
+        run: bash windows/build.sh
+      - name: Android alıcısını anahtarsız derle
+        run: bash android/build.sh --unsigned
+      - name: Dağıtım paketlerini denetle
+        run: |
+          dir="releases/v$(python3 tools/version.py)"
+          if [[ "$GITHUB_REF_TYPE" == tag || -d "$dir" ]]; then
+            python3 tools/release.py verify
+          fi
+
+  draft:
+    name: GitHub sürüm taslağı
+    needs: check
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Yalnızca doğrulanmış dağıtım dosyalarını ekle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd "releases/$tag"
+          sha256sum --check --strict SHA256SUMS.txt
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "Tını $tag" --notes-file README.md \
+            "Tini-$tag-Windows-x64.zip" "Tini-$tag-Android.apk" SHA256SUMS.txt

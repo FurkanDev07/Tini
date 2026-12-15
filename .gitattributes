@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.ico binary
+*.png binary
+*.jpg binary
+*.apk binary
+*.zip binary
+*.exe binary
+# Preserve vendor notices and historical versioned checksums byte-by-byte.
+/licenses/*.txt -text
+/releases/**/SHA256SUMS.txt text eol=lf
+
+# Do not normalize upstream indentation in the vendor notices.
+/licenses/THIRD-PARTY-NOTICES.txt -whitespace

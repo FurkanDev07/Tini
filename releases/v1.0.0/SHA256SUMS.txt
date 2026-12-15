@@ -1,0 +1,2 @@
+219f0988669af5dc5b15416e17fc675135be544ec5f98c5dc633c0abcc694a1c  Tini-v1.0.0-Windows-x64.zip
+9c5c6535deb2d6feafdc3e4d72d4cf4ef107cfbff82679789a41ab1c3f099566  Tini-v1.0.0-Android.apk
