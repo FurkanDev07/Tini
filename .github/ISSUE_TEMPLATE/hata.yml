@@ -1,0 +1,39 @@
+name: Hata bildirimi
+description: Bağlantı, ses, kulaklık tuşları veya kurulum sorunlarını bildir.
+title: '[Hata] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Yardım ekranındaki sürüm numaralarını kullan. Eşleştirme kodu, IP adresi, özel medya, kişisel veri veya imzalama bilgisi paylaşma. Güvenlik açıkları için SECURITY.md dosyasına bak.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows ve Tını sürümü
+      placeholder: Windows 11 x64, Tını 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android sürümü, cihaz ve Tını sürümü
+      placeholder: Android 14, telefon, Tını 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Ses çıkışı
+      options:
+        - Cihaz hoparlörü
+        - Kablolu kulaklık
+        - USB ses aygıtı
+        - Bluetooth
+        - Diğer veya henüz bağlanmadı
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Sorun nasıl tekrarlanıyor?
+      description: Adımlar, kullandığın oynatıcı, beklenen ve gerçekleşen sonuç. Cızırtı için yaklaşık kaç dakika geçtiğini ve port yenilemenin etkisini belirt.
+    validations:
+      required: true

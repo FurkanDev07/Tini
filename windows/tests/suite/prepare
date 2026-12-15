@@ -1,0 +1,26 @@
+#!/bin/bash
+# Requires C++17 MinGW-w64 posix (x64), JDK 11+, android-36/android.jar (J), Python 3.
+# Q must be a private, empty test directory. Never build a release from Q.
+set -euo pipefail
+export Q=${Q:?Set Q to an absolute temporary directory}
+if [[ $Q != /* || -L $Q || ! -d $Q || -n $(ls -A -- "$Q") ]]; then
+  echo 'Q must be an empty, absolute private directory. Use: export Q=$(mktemp -d)' >&2
+  exit 2
+fi
+export PC=$(cd "$(dirname "$0")/../..";pwd)
+export SRC=${SRC:-$(dirname "$PC")/android}
+cd "$PC"
+mkdir -p "$Q"/{unit,sim}
+CXX=${CXX:-x86_64-w64-mingw32-g++-posix}
+function build(){ "$CXX" -std=c++17 -O1 -Wall -Wextra -static -DUNICODE -D_UNICODE "$@" -liphlpapi -lws2_32 -lbcrypt -lmmdevapi -lole32 -luuid -lwinmm -lavrt -lruntimeobject -lgdi32 -ldwmapi -lgdiplus; }
+for t in formats live wasapi peer;do build "tests/$t.cpp" -o "$Q/$t.exe";done
+build tests/suite/winkey.cpp -o "$Q/winkey.exe"
+sed 's/links=usbLinks();/links={{inet_addr("127.0.0.1"),inet_addr("127.0.0.1"),60}};/' app.cpp > "$Q/usb-fixture.cpp"
+build -I"$PC" -municode -mwindows "$Q/usb-fixture.cpp" -o "$Q/usb-fixture.exe"
+cp tests/suite/*.py "$Q/"
+python3 tests/suite/tones.py "$Q"
+javac -encoding UTF-8 --release 8 -d "$Q/sim" $(find tests/suite/doubles -name '*.java') "$SRC/app/src/tr/tini/usb/"{Reservoir,SignalWatch,Session,Wire}.java
+cd "$SRC"
+javac -encoding UTF-8 --release 8 -d "$Q/unit" -cp "${J:-${ANDROID_SDK_ROOT:?}/platforms/android-36/android.jar}" app/src/tr/tini/usb/{Wire,SignalWatch,Reservoir,MediaRoute}.java tests/{LongStream,RouteCases,WirePeer}.java
+java -Xmx40m -cp "$Q/unit" tr.tini.usb.RouteCases
+java -Xmx64m -cp "$Q/unit" tr.tini.usb.LongStream

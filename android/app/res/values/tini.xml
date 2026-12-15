@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Tını</string>
+    <color name="leaf">#8CD24E</color>
+    <style name="Tini" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#8CD24E</item>
+        <item name="android:windowBackground">#191919</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#191919</item>
+        <item name="android:navigationBarColor">#191919</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

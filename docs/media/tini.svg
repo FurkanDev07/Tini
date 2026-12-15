@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="title desc">
+  <title id="title">Tını — Windows’tan Android’e USB ses aktarımı</title>
+  <desc id="desc">Yeşil bir ses dalgası bilgisayar ekranından kulaklık simgeli telefona uzanıyor.</desc>
+  <defs>
+    <radialGradient id="back" cx="79%" cy="48%" r="58%" gradientTransform="translate(0 -0.46) scale(1 1.96)">
+      <stop stop-color="#293c21"/>
+      <stop offset=".64" stop-color="#1b211a"/>
+      <stop offset="1" stop-color="#191919"/>
+    </radialGradient>
+    <linearGradient id="line">
+      <stop stop-color="#689f40"/><stop offset=".5" stop-color="#c7fa96"/><stop offset="1" stop-color="#88d447"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.4" fill="#b1dd8d" opacity=".19"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".33" stop-color="white"/>
+      <stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="grid"><path fill="url(#fade)" d="M510 0h770v300H510z"/></mask>
+    <clipPath id="edges"><rect width="1280" height="300" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#edges)">
+    <rect width="1280" height="300" fill="url(#back)"/>
+    <rect width="1280" height="300" fill="url(#dots)" mask="url(#grid)"/>
+    <g stroke="#91d856" fill="none" opacity=".13">
+      <circle cx="1080" cy="150" r="238"/><circle cx="1080" cy="150" r="191"/>
+      <circle cx="1080" cy="150" r="147"/>
+    </g>
+    <!-- Tını -->
+    <g transform="translate(76 69)">
+      <rect width="104" height="104" rx="30" fill="#8cd24e"/>
+      <path d="M22 43v18M37 32v40M52 20v64M67 31v42M82 41v22" stroke="#191919" stroke-linecap="round" stroke-width="9.5"/>
+      <path fill="#f9fff6" d="M133 14h70v16h-25v60h-20V30h-25z M208 35h18v55h-18z M238 35h17v7q7-9 19-9 21 0 21 23v34h-18V59q0-11-10-11-11 0-11 13v29h-18z M307 35h18v55h-18z"/>
+    </g>
+    <text x="76" y="230" font-family="'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" font-weight="400" fill="#d5ded0">Windows’tan Android’e USB ses aktarımı</text>
+    <!-- Windows -->
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M724 187v29m-34 1h68" stroke="#dce9d4" stroke-width="5"/>
+      <rect x="641" y="77" width="166" height="112" rx="16" fill="#191b18" stroke="#dce9d4" stroke-width="5"/>
+      <rect x="651" y="87" width="146" height="92" rx="8" fill="#272b24"/>
+      <path d="M696 125h10l12-11v39l-12-11h-10z" fill="#f2f9ed" stroke="#f2f9ed" stroke-width="3"/>
+      <path d="M731 126l15 15m0-15l-15 15" stroke="#91d856" stroke-width="4.6"/>
+      <!-- Ses -->
+      <path d="M829 146v8 M838 141v18 M847 131v38 M856 121v58 M865 135v30 M874 144v12 M883 138v24 M892 125v50 M901 101v98 M910 115v70 M919 133v34 M928 139v22 M937 131v38 M946 112v76 M955 98v104 M964 117v66 M973 130v40 M982 137v26 M991 143v14 M1000 138v24 M1009 145v10" stroke="url(#line)" stroke-width="5"/>
+      <!-- Android -->
+      <rect x="1031" y="56" width="98" height="188" rx="20" fill="#191d17" stroke="#98df59" stroke-width="5"/>
+      <rect x="1040" y="65" width="80" height="170" rx="13" fill="#293a21"/>
+      <path d="M1070 73h20m-22 153h24" stroke="#99de5c" stroke-width="3.5"/>
+      <path d="M1058 158v-10a22 22 0 0 1 44 0v10" stroke="#bcf48c" stroke-width="5"/>
+      <rect x="1055.5" y="149" width="13" height="22" rx="6.5" fill="#bcf48c"/>
+      <rect x="1091.5" y="149" width="13" height="22" rx="6.5" fill="#bcf48c"/>
+      <g stroke="#9de763" stroke-width="4.5">
+        <path d="M1147 135q12 15 0 30"/>
+        <path d="M1161 124q22 26 0 52" opacity=".64"/>
+        <path d="M1177 113q31 37 0 74" opacity=".32"/>
+      </g>
+    </g>
+  </g>
+</svg>
