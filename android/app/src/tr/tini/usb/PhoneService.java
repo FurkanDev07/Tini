@@ -12,7 +12,7 @@ import java.util.Locale;
 
 /** Kullanıcı tarafından başlatılan tek seferlik, ön planda USB alıcısı. */
 public final class PhoneService extends Service {
-    static final String APP_VERSION="1.0.0";
+    static final String APP_VERSION="1.0.1";
     static final String OPEN="tr.tini.usb.OPEN",STOP="tr.tini.usb.STOP",BUTTON="tr.tini.usb.BUTTON.";
     static final int IDLE=0,STARTING=1,WAIT=2,VERIFY=3,LIVE=4,ENDING=5,RENEW=6;
     static final long PAIR_TIME=180000;

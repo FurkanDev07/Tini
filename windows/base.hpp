@@ -3,7 +3,7 @@
 #define UNICODE
 #define _UNICODE
 #endif
-#define TINI_VERSION_W L"1.0.0"
+#define TINI_VERSION_W L"1.0.1"
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #ifndef _WIN32_WINNT
