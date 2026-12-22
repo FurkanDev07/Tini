@@ -17,6 +17,7 @@
 - Tını aktarım sırasında Windows çıkışlarını sessize alır. **Aktarımı durdur** ile normal kapanışta önceki ses ayarlarını geri yükler. Kabloyu çekmeden veya kulaklığı çıkarmadan önce oynatıcıyı duraklat; ses yeniden hoparlörlerden gelebilir.
 - **Kulaklık tuşları** varsayılan olarak açıktır. Uyumlu oynatıcılarda oynat/duraklat, parça değiştirme, durdurma ve Android medya sesi değişikliklerini bilgisayara iletir. Windows’taki anahtarla kapatabilirsin. Android’deki **Uygulama sesi** kaydırıcısı yalnızca Tını’nın sesini ayarlar.
 - Uzun süren cızırtı veya kesinti algılanırsa **“Port yenileniyor, lütfen bekleyin!”** uyarısı görünür. Ses kısa süre durur. Yenileme başarılıysa aynı oturumda devam eder. İstersen iki cihazdan birinde **Portu yenile**’yi seç.
+- **Arka planda çalışmaya devam:** Pencereyi kapattığında Tını kapanmaz; görev çubuğunun **Gizli Simgeler** bölümünde görünmeye devam eder ve aktarım sürer. Simgenin sol tıklaması pencereyi geri açar, sağ tıklaması **Çıkış** ile uygulamayı kapatır.
 - `F1` yardımı açar veya kapatır. Kod alanında `Ctrl+V` yapıştırır ve `Enter` bağlantıyı başlatır. `Esc` yardımı kapatır, boşta kodu temizler ya da aktarımı durdurur.
 
 ## Sorun olursa
@@ -28,10 +29,11 @@
 | Test sesi var, müzik yok | Oynatıcının sesini, varsayılan Windows çıkışını ve paylaşımlı modu kontrol et. Korumalı içerik ve bazı ses sürücüleri yakalamayı engelleyebilir. |
 | Android’de ses yok | **Ses çıkışı**, **Uygulama sesi**, medya sesi ve Bluetooth’ta **Medya sesi** seçeneğini kontrol et. |
 | Ses kesildi | Portu yenile. Bağlantı koptuysa yeni kod al. Uygulama beklenmedik şekilde sonlandıysa Windows ses ve sessiz ayarlarını kontrol et. |
+| Tını kapanmıyor | Pencere kapatıldığında uygulama Gizli Simgeler’de durur ve aktarımı sürdürür. Simgeye sağ tıklayıp **Çıkış**’ı seç. |
 
 ## Dosyalar ve lisans
 
-- `Tini.exe` — taşınabilir gönderici. Kaldırmak için aktarımı durdur, pencereyi kapat ve klasörü sil.
+- `Tini.exe` — taşınabilir gönderici. Kaldırmak için aktarımı durdur, simge durum çubuğundaki Tını simgesine sağ tıklayıp **Çıkış**’ı seç ve klasörü sil.
 - `README.md` — bu kılavuz.
 - `LICENSE` — Tını için MIT lisansının tam metni.
 - `licenses/` — MinGW-w64, winpthreads ve GCC çalışma zamanı bildirimleri, ek izin ve referans lisans metinleri.

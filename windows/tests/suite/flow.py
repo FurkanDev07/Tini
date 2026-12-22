@@ -34,7 +34,7 @@ def run(app,mode):
   elif mode=='guicable':
    cmd('453,390');wait(logs,'Result: 7=-2');app.shot('disabled');server.kill();server.wait(2);time.sleep(1.2);app.shot('broken')
   elif mode=='guichime':
-   cmd('453,390');cmd('138,463');app.shot('chime');time.sleep(1.60);cmd('close');print('Exit',app.proc.wait(7));assert server.wait(6)==0
+   cmd('453,390');cmd('138,463');app.shot('chime');time.sleep(1.60);cmd('close','close');print('Exit',app.proc.wait(7));assert server.wait(6)==0
  finally:
   if song is not None and song.poll() is None:song.terminate()
   if server.poll() is None:server.terminate()

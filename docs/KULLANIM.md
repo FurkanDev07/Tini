@@ -61,6 +61,8 @@ Pencere küçültülmüşken Windows’ta kısa bir uyarı görünür. Android d
 
 **Önce videoyu veya müziği duraklat.** Windows’ta veya Android’de **Aktarımı durdur**’u seç. Windows’un önceki ses ayarlarını geri yüklemesini bekle. Ardından USB internet paylaşımını kapatıp kabloyu çıkar. Ani kopma veya zorla kapatma sonrasında Windows’un ses ve sessiz ayarlarını kontrol et.
 
+Windows’ta pencereyi kapatmak Tını’yı sonlandırmaz: uygulama görev çubuğunun **Gizli Simgeler** bölümünde durur ve aktarım sürmeye devam eder. Pencereyi geri açmak için simge durum çubuğundaki Tını simgesine tıkla; uygulamayı tamamen kapatmak için sağ tıklayıp **Çıkış**’ı seç.
+
 ## Sorun giderme
 
 | Belirti | Ne yapabilirim? |

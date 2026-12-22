@@ -1,5 +1,9 @@
 # Sürüm geçmişi
 
+## Sürüm notlanmamış
+
+- Windows göndericisi arka planda çalışmaya devam ediyor: pencere kapattığında uygulama kapanmıyor, görev çubuğunun **Gizli Simgeler** bölümünde görünüyor ve aktarım sürüyor. Simge menüsünden pencere geri açılıyor veya **Çıkış** ile uygulama kapatılıyor.
+
 ## [1.0.0](releases/v1.0.0/) · 12 Aralık 2026
 
 **İlk herkese açık sürüm.**

@@ -12,7 +12,7 @@ export SRC=${SRC:-$(dirname "$PC")/android}
 cd "$PC"
 mkdir -p "$Q"/{unit,sim}
 CXX=${CXX:-x86_64-w64-mingw32-g++-posix}
-function build(){ "$CXX" -std=c++17 -O1 -Wall -Wextra -static -DUNICODE -D_UNICODE "$@" -liphlpapi -lws2_32 -lbcrypt -lmmdevapi -lole32 -luuid -lwinmm -lavrt -lruntimeobject -lgdi32 -ldwmapi -lgdiplus; }
+function build(){ "$CXX" -std=c++17 -O1 -Wall -Wextra -static -DUNICODE -D_UNICODE "$@" -liphlpapi -lws2_32 -lbcrypt -lmmdevapi -lole32 -luuid -lwinmm -lavrt -lruntimeobject -lgdi32 -ldwmapi -lgdiplus -lshell32; }
 for t in formats live wasapi peer;do build "tests/$t.cpp" -o "$Q/$t.exe";done
 build tests/suite/winkey.cpp -o "$Q/winkey.exe"
 sed 's/links=usbLinks();/links={{inet_addr("127.0.0.1"),inet_addr("127.0.0.1"),60}};/' app.cpp > "$Q/usb-fixture.cpp"

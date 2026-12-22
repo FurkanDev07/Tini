@@ -2,7 +2,8 @@
 namespace tini {
 static constexpr wchar_t className[]=L"Tini_USB_Sender_100";
 class Window:public Screen {
-    HWND hwnd=nullptr;float scale=1;Banner banner;
+    static constexpr UINT trayMsg=WM_APP+1;
+    HWND hwnd=nullptr;float scale=1;Banner banner;bool inTray=false;
     HBITMAP off=nullptr;HDC memory=nullptr;HGDIOBJ original=nullptr;int bw=0,bh=0;
     void clear(){if(memory){SelectObject(memory,original);DeleteObject(off);DeleteDC(memory);memory=nullptr;}}
     void repaint(){InvalidateRect(hwnd,nullptr,FALSE);}
@@ -37,9 +38,36 @@ class Window:public Screen {
             if(worker.joinable()){worker.join();cursor=0;pin.clear();selectAll=false;}
             if(closing){DestroyWindow(hwnd);return;}
             if(now()-checkedAt>=1200){detect();repaint();}
-        }else if(!help&&now()-lastDraw>65&&!IsIconic(hwnd))repaint();
+        }else if(!help&&now()-lastDraw>65&&!IsIconic(hwnd)&&IsWindowVisible(hwnd))repaint();
     }
     void quit(){closing=true;m.stop=true;if(m.stage==State::Idle)DestroyWindow(hwnd);else{help=false;repaint();}}
+    void tray(bool add){
+        NOTIFYICONDATAW nid{};nid.cbSize=sizeof nid;nid.hWnd=hwnd;nid.uID=1;
+        if(add){
+            nid.uFlags=NIF_MESSAGE|NIF_ICON|NIF_TIP;
+            nid.uCallbackMessage=trayMsg;
+            nid.hIcon=LoadIconW(GetModuleHandleW(nullptr),MAKEINTRESOURCE(101));
+            lstrcpynW(nid.szTip,L"Tını · USB ses aktarımı",ARRAYSIZE(nid.szTip));
+            inTray=Shell_NotifyIconW(NIM_ADD,&nid)!=FALSE;
+        }else if(inTray){Shell_NotifyIconW(NIM_DELETE,&nid);inTray=false;}
+    }
+    void toTray(){
+        if(inTray||!IsWindowVisible(hwnd))return;
+        tray(true);
+        if(inTray)ShowWindow(hwnd,SW_HIDE); // Simge eklenemediyse pencere açık kalır.
+    }
+    void restore(){ShowWindow(hwnd,SW_SHOW);ShowWindow(hwnd,SW_RESTORE);SetForegroundWindow(hwnd);repaint();}
+    void trayMenu(){
+        POINT p{};GetCursorPos(&p);
+        HMENU pop=CreatePopupMenu();if(!pop)return;
+        AppendMenuW(pop,MF_STRING,1,L"Tını’yı geri aç");
+        AppendMenuW(pop,MF_SEPARATOR,0,nullptr);
+        AppendMenuW(pop,MF_STRING,2,L"Çıkış");
+        SetForegroundWindow(hwnd);
+        UINT chosen=TrackPopupMenu(pop,TPM_RIGHTBUTTON|TPM_RETURNCMD|TPM_NONOTIFY,p.x,p.y,0,hwnd,nullptr);
+        DestroyMenu(pop);PostMessageW(hwnd,WM_NULL,0,0);
+        if(chosen==1)restore();else if(chosen==2)quit();
+    }
     void paste(){
         if(m.stage!=State::Idle||help||!OpenClipboard(hwnd))return;
         string temp;bool valid=false;HANDLE h=GetClipboardData(CF_UNICODETEXT);
@@ -79,7 +107,7 @@ class Window:public Screen {
     }
     void click(int z,int x=0){
         switch(z){
-            case Close:quit();return;
+            case Close:toTray();return;
             case Minimize:ShowWindow(hwnd,SW_MINIMIZE);return;
             case Help:case About:case Connect:case Done:help=!help;tab=help?Done:m.stage==State::Idle?Code:None;break;
             case Code:selectAll=false;cursor=std::clamp((x-46)/79,0,std::min(5,(int)pin.size()));tab=Code;break;
@@ -117,6 +145,8 @@ class Window:public Screen {
         SetWindowPos(hwnd,nullptr,x,y,w,h,SWP_NOZORDER|SWP_NOACTIVATE);
     }
     LRESULT process(UINT message,WPARAM wp,LPARAM lp){
+        static const UINT taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated");
+        if(message==taskbarCreated){if(inTray){inTray=false;tray(true);}return 0;}
         int x=unscale(GET_X_LPARAM(lp)),y=unscale(GET_Y_LPARAM(lp));
         switch(message){
             case WM_CREATE:{
@@ -142,8 +172,13 @@ class Window:public Screen {
             case WM_MOUSELEAVE:hover=None;repaint();return 0;
             case WM_QUERYENDSESSION:m.stop=true;return TRUE;
             case WM_ENDSESSION:if(wp){m.stop=true;if(worker.joinable())worker.join();}return 0;
-            case WM_CLOSE:quit();return 0;
-            case WM_DESTROY:banner.hide();KillTimer(hwnd,1);m.stop=true;if(worker.joinable())worker.join();clear();PostQuitMessage(0);return 0;
+            case WM_SHOWWINDOW:if(wp)tray(false);return 0;
+            case trayMsg:
+                if(lp==WM_LBUTTONUP||lp==WM_LBUTTONDBLCLK)restore();
+                else if(lp==WM_RBUTTONUP)trayMenu();
+                return 0;
+            case WM_CLOSE:if(inTray)quit();else toTray();return 0;
+            case WM_DESTROY:tray(false);banner.hide();KillTimer(hwnd,1);m.stop=true;if(worker.joinable())worker.join();clear();PostQuitMessage(0);return 0;
         }
         return DefWindowProcW(hwnd,message,wp,lp);
     }

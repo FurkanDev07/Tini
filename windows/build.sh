@@ -18,7 +18,7 @@ done
   -static -static-libgcc -static-libstdc++ -ffunction-sections -fdata-sections -DUNICODE -D_UNICODE -DNDEBUG \
   -Wl,--no-insert-timestamp,--gc-sections,--nxcompat,--dynamicbase,--high-entropy-va,--subsystem,windows:6.2 \
   -s app.cpp "$work/assets.o" -o "$work/Tini.exe" -liphlpapi -lws2_32 -lbcrypt -lmmdevapi -lole32 \
-  -luuid -lwinmm -lavrt -lruntimeobject -lgdi32 -ldwmapi -lgdiplus -luser32
+  -luuid -lwinmm -lavrt -lruntimeobject -lgdi32 -ldwmapi -lgdiplus -luser32 -lshell32
 mkdir -p "$(dirname "$output")"
 cp "$work/Tini.exe" "$output"
 echo "Tını $version · Windows x64 → $output"

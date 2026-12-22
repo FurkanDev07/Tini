@@ -83,8 +83,8 @@ def check_exe(data, version):
         imports = run(tool, '-p', exe)
     dlls = {s.strip().lower() for s in re.findall(r'DLL Name: (.*)', imports)}
     os_dlls = {'avrt.dll', 'bcrypt.dll', 'dwmapi.dll', 'gdi32.dll', 'gdiplus.dll', 'iphlpapi.dll',
-               'kernel32.dll', 'mmdevapi.dll', 'msvcrt.dll', 'ole32.dll', 'user32.dll', 'winmm.dll',
-               'ws2_32.dll', 'api-ms-win-core-winrt-l1-1-0.dll', 'api-ms-win-core-winrt-string-l1-1-0.dll'}
+               'kernel32.dll', 'mmdevapi.dll', 'msvcrt.dll', 'ole32.dll', 'shell32.dll', 'user32.dll',
+               'winmm.dll', 'ws2_32.dll', 'api-ms-win-core-winrt-l1-1-0.dll', 'api-ms-win-core-winrt-string-l1-1-0.dll'}
     check(dlls and not (dlls - os_dlls), f'Beklenmedik DLL listesi: {dlls - os_dlls}')
     for api in ('ActivateAudioInterfaceAsync', 'BCryptEncrypt', 'GetAdaptersAddresses', 'RoInitialize', 'SendInput'):
         check(api in imports, f'Windows çağrısı eksik: {api}')

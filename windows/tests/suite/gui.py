@@ -16,7 +16,10 @@ class Window:
  def click(self,xp,yp):x('mousemove','--window',self.id,xp,yp,'click',1);time.sleep(.22)
  def key(self,*ks):x('key','--window',self.id,*ks);time.sleep(.1)
  def close(self):
-  try:x('windowclose',self.id); self.proc.wait(3)
+  try:
+   x('windowclose',self.id);time.sleep(.5)
+   if self.proc.poll() is None:x('windowclose',self.id)
+   self.proc.wait(3)
   except:self.proc.terminate()
 if __name__=='__main__':
  app=Window(sys.argv[1]);app.shot('first');app.close()
