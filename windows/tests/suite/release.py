@@ -20,6 +20,9 @@ def open_release(exe):
   print('typed vs pasted',eq(add,inp),'clear',eq(idle,first),'modified',not eq(first,inp),'help',not eq(help1,first))
   assert eq(add,inp) and eq(idle,first)and not eq(first,inp)and not eq(first,help1)
   second=s.run(['wine64',str(exe)],timeout=7);print('second instance',second.returncode)
+  cmd('close');time.sleep(.5);assert app.proc.poll() is None,'pencere simge durumuna geçmedi'
+  second=s.run(['wine64',str(exe)],timeout=7);print('second instance from tray',second.returncode);assert second.returncode==0
+  cmd('close');assert app.proc.poll() is None,'kapatma pencereyi simgeye taşımalı'
   cmd('close');print('close',app.proc.wait(5));assert app.proc.returncode==0
  finally:
   if app.proc.poll() is None:app.close()

@@ -34,6 +34,7 @@
 - **Bilgisayar sessizde:** Tını aktarım sırasında Windows çıkışlarını sessize alır, normal kapanışta önceki ayarları geri yükler. Kabloyu çekmeden önce oynatmayı duraklat.
 - **Kulaklık denetimi:** Android’de hoparlör, kablolu kulaklık, desteklenen USB ses aygıtı veya Bluetooth kullan. Windows’taki **Kulaklık tuşları** anahtarıyla medya ve ses düzeyi denetimini açıp kapat.
 - **Uzun dinlemeler:** Tını iki cihazın ses saatleri arasındaki farkı dengeler. Süren cızırtı veya kesinti algıladığında ses portunu yeniler ve iki cihazda da durumu gösterir. Gerekirse **Portu yenile**’yi seç.
+- **Arka planda çalışma:** Pencereyi kapattığında Tını kapanmaz; görev çubuğunun **Gizli Simgeler** bölümünde görünmeye devam eder ve aktarım sürer. Simgeye tıklayarak pencereyi geri açabilir, sağ tıklayıp **Çıkış** ile uygulamayı kapatabilirsin.
 
 Cihazın USB internet paylaşımını desteklemesi gerekir. Korumalı içerik, bazı sürücüler ve oynatıcılar aktarımı sınırlayabilir. Her kulaklık düğme olaylarını Android’e iletmez. Windows uygulaması Authenticode ile imzalanmamıştır.
 
